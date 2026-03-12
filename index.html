@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Where Winds Meet — The Next Generation of Open World Wuxia</title>
+    <meta name="description" content="Where Winds Meet — Free-to-Play open-world Wuxia RPG set in 10th-century China. No pay-to-win. 150-hour epic story. Forge your legend. Wishlist now on Steam." />
+    <meta property="og:title" content="Where Winds Meet — The Next Generation of Open World Wuxia" />
+    <meta property="og:description" content="Experience unprecedented freedom in a 10th-century epic. Your legend begins where the wind meets the blade." />
+    <meta property="og:image" content="https://res.cloudinary.com/dtgdbdcp0/image/upload/v1773111907/vYqLvHcw_vc05m6.jpg" />
+    <!-- CDN preconnects — resolve DNS + TLS before React boots -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <!-- Hero poster preload — highest browser priority, paints before JS executes -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://res.cloudinary.com/dtgdbdcp0/image/upload/q_auto:good,f_auto/v1772814456/ss_acf27238e0071901fc7e5a2eefbfdb5422eb8657.1920x1080_b4j6jn.jpg"
+      fetchpriority="high"
+    />
+    <!-- Hero video preload: optimised H.264 source (q_auto,f_auto,vc_h264) -->
+    <link
+      rel="preload"
+      as="video"
+      type="video/mp4"
+      href="https://res.cloudinary.com/dtgdbdcp0/video/upload/q_auto,f_auto,vc_h264/v1773104987/Untitled_design_llz92n.mp4"
+    />
+    <!-- Hero video preload: plain source URL as universal fallback -->
+    <link
+      rel="preload"
+      as="video"
+      type="video/mp4"
+      href="https://res.cloudinary.com/dtgdbdcp0/video/upload/v1773104987/Untitled_design_llz92n.mp4"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!--
+      Ultra-early force-play script.
+      Runs after DOM is parsed — before React hydrates.
+      Catches cases where React's synthetic event system delays the play() call.
+    -->
+    <script>
+      (function () {
+        function forcePlay() {
+          var v = document.querySelector("video");
+          if (!v) return;
+          // Ensure muted so autoplay policy is satisfied
+          v.muted = true;
+          var p = v.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {
+              // Blocked — React's useEffect will retry on user interaction
+            });
+          }
+        }
+        // Fire immediately if DOM already parsed, else wait
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", forcePlay);
+        } else {
+          forcePlay();
+        }
+        // Belt-and-suspenders: retry 800ms later for slow mobile connections
+        setTimeout(forcePlay, 800);
+      })();
+    </script>
+  </body>
+</html>
